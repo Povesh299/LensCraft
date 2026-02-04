@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel | LensCraft</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            width: 380px;
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(202, 164, 106, 0.3);
+        }
+
+        h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #d4af37, #caa46a);
+            color: black;
+        }
+
+        .btn-upload {
+            background: linear-gradient(135deg, #02c162, #00a84f);
+            color: white;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #ff4d4d, #cc0000);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        /* Upload Box */
+        .upload-box {
+            margin-top: 20px;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+        }
+
+        .upload-label span {
+            font-size: 40px;
+        }
+
+        .upload-label p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        #successMsg {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(2, 193, 98, 0.2);
+            border-radius: 8px;
+            color: #02c162;
+            font-weight: 600;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="panel">
+
+        <!-- LOGIN SECTION -->
+        <div id="loginSection">
+            <h2>Admin Login</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button class="btn btn-login" onclick="login()">Login</button>
+        </div>
+
+        <!-- UPLOAD SECTION -->
+        <div id="uploadSection" class="hidden">
+            <h3>Upload Images</h3>
+
+            <select id="category">
+                <option value="portraitGallery">Portrait</option>
+                <option value="landscapeGallery">Landscape</option>
+                <option value="travelGallery">Travel</option>
+                <option value="fashionGallery">Fashion</option>
+            </select>
+
+            <div class="upload-box" onclick="document.getElementById('photoUpload').click()">
+                <div class="upload-label">
+                    <span>📷</span>
+                    <h3>Click to Upload Images</h3>
+                    <p>JPEG, PNG – High Quality</p>
+                </div>
+            </div>
+
+            <input type="file" id="photoUpload" accept="image/*" multiple hidden>
+
+            <button class="btn btn-upload" onclick="submitImages()">Submit Images</button>
+            <button class="btn btn-logout" onclick="logout()">Logout</button>
+
+            <div id="successMsg">✅ Images uploaded successfully!</div>
+        </div>
+
+    </div>
+
+    <script>
+        const USERNAME = "admin";
+        const PASSWORD = "admin@123";
+        const MAX_ATTEMPTS = 3;
+        let attempts = 0;
+
+        const loginSection = document.getElementById("loginSection");
+        const uploadSection = document.getElementById("uploadSection");
+
+        function login() {
+            const user = document.getElementById("username").value.trim();
+            const pass = document.getElementById("password").value.trim();
+
+            if (user === USERNAME && pass === PASSWORD) {
+                localStorage.setItem("loggedIn", "true");
+                showUpload();
+            } else {
+                attempts++;
+                alert(`Wrong credentials! Attempt ${attempts}/${MAX_ATTEMPTS}`);
+                if (attempts >= MAX_ATTEMPTS) {
+                    alert("Maximum attempts reached. Refresh page.");
+                }
+            }
+        }
+
+        function showUpload() {
+            loginSection.classList.add("hidden");
+            uploadSection.classList.remove("hidden");
+        }
+
+        function logout() {
+            localStorage.removeItem("loggedIn");
+            location.reload();
+        }
+
+        // Auto login check
+        if (localStorage.getItem("loggedIn") === "true") {
+            showUpload();
+        }
+
+        function submitImages() {
+            const files = document.getElementById("photoUpload").files;
+            const category = document.getElementById("category").value;
+            const successMsg = document.getElementById("successMsg");
+
+            if (files.length === 0) {
+                alert("Please select images first.");
+                return;
+            }
+
+            let images = JSON.parse(localStorage.getItem(category)) || [];
+
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    images.push(e.target.result);
+                    localStorage.setItem(category, JSON.stringify(images));
+                };
+                reader.readAsDataURL(file);
+            });
+
+            successMsg.style.display = "block";
+            setTimeout(() => successMsg.style.display = "none", 3000);
+            document.getElementById("photoUpload").value = "";
+        }
+    </script>
+
+</body>
+</html>

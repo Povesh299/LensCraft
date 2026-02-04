@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>LensCraft Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ----------------- BASE ----------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d0d0d;
+      color: white;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 100px 50px;
+    }
+
+    /* ----------------- NAV ----------------- */
+    nav {
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 15, 15, 0.8);
+      backdrop-filter: blur(12px);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    nav h2 {
+      font-size: 28px;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      margin-left: 25px;
+      font-weight: 500;
+      position: relative;
+      transition: .3s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #d4af37;
+      transition: .3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ----------------- HERO ----------------- */
+    .hero {
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover no-repeat;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      text-shadow: 2px 2px 15px #000;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ----------------- SECTION TITLES ----------------- */
+    h2 {
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 38px;
+    }
+
+    /* ----------------- GALLERY ----------------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transform: translateY(0);
+      transition: .5s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease, filter .6s;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1) rotate(1deg);
+      filter: brightness(1.2);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      font-weight: 600;
+      opacity: 0;
+      transition: .4s ease;
+      letter-spacing: 1px;
+    }
+
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+
+    /* ----------------- LIGHTBOX ----------------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      animation: fadeIn .5s ease;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+      transform: scale(0.9);
+      animation: pop .3s forwards;
+    }
+
+    .lightbox span {
+      position: absolute;
+      top: 30px;
+      right: 50px;
+      font-size: 45px;
+      cursor: pointer;
+      color: white;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.9);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    @media(max-width:900px) {
+      nav {
+        padding: 15px 30px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+        padding: 15px 25px;
+      }
+
+      section {
+        padding: 80px 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h2>LensCraft</h2>
+    <div><a href="admin.html" target="_blank" rel="noopener noreferrer">Admin</a></div>
+  </nav>
+
+  <div class="hero">
+    <h1>Luxury Visual Storytelling</h1>
+  </div>
+
+  <section>
+    <h2>Gallery</h2>
+
+    <section id="portrait">
+      <h3>Portrait</h3>
+      <div class="gallery" id="portraitGallery"></div>
+    </section>
+
+    <section id="landscape">
+      <h3>Landscape</h3>
+      <div class="gallery" id="landscapeGallery"></div>
+    </section>
+
+    <section id="travel">
+      <h3>Travel</h3>
+      <div class="gallery" id="travelGallery"></div>
+    </section>
+
+    <section id="fashion">
+      <h3>Fashion</h3>
+      <div class="gallery" id="fashionGallery"></div>
+    </section>
+
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span onclick="closeLightbox()">×</span>
+    <img id="lightboxImg">
+  </div>
+
+  <script>
+    const categories = ["portraitGallery", "landscapeGallery", "travelGallery", "fashionGallery"];
+    const gallery = {};
+    categories.forEach(cat => { gallery[cat] = document.getElementById(cat); });
+
+    function loadGallery() {
+      categories.forEach(cat => {
+        const container = gallery[cat];
+        container.innerHTML = "";
+        const images = JSON.parse(localStorage.getItem(cat)) || [];
+        images.forEach(src => {
+          const div = document.createElement("div");
+          div.className = "gallery-item";
+          const img = document.createElement("img");
+          img.src = src;
+          img.onclick = () => openLightbox(src);
+          const overlay = document.createElement("div");
+          overlay.className = "overlay";
+          overlay.innerText = cat.replace("Gallery", "");
+          div.appendChild(img);
+          div.appendChild(overlay);
+          container.appendChild(div);
+        });
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightbox").style.display = "flex";
+      document.getElementById("lightboxImg").src = src;
+    }
+    function closeLightbox() { document.getElementById("lightbox").style.display = "none"; }
+
+    window.onload = loadGallery;
+    window.addEventListener("storage", loadGallery);
+  </script>
+
+</body>
+
+</html>
